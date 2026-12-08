@@ -9,13 +9,28 @@ function save(){ localStorage.setItem(KEY, JSON.stringify(store)); }
 function profileData(){ if(!store[profile]) store[profile]={answers:[], history:[]}; return store[profile]; }
 function showScreen(id){ screens.forEach(s=>$(s).classList.toggle("active",s===id)); document.querySelectorAll(".nav-item").forEach(b=>b.classList.remove("active")); if(id==="homeScreen")$("navHome").classList.add("active"); if(id==="dashboardScreen"||id==="quizScreen"||id==="historyScreen")$("navStudy").classList.add("active"); if(id==="tutorScreen")$("navTutor").classList.add("active"); window.scrollTo(0,0); }
 function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2600);}
-function say(text){ if(!("speechSynthesis" in window)){toast("Leitura em voz alta não disponível neste navegador.");return;} speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text);u.lang="pt-BR";u.rate=.91;u.pitch=.82;
-const voices=speechSynthesis.getVoices();
-const pt=voices.filter(v=>v.lang&&v.lang.toLowerCase().startsWith("pt"));
-const maleHints=/antonio|daniel|jorge|ricardo|male|mascul|brasil/i;
-const preferred=pt.find(v=>maleHints.test(v.name));
-if(preferred)u.voice=preferred;
-speechSynthesis.speak(u);}
+function dizer(texto) {
+  if (!("speechSynthesis" in window)) return;
+
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(texto);
+  const vozes = window.speechSynthesis.getVoices();
+
+  const vozPt =
+    vozes.find((v) => v.lang && v.lang.toLowerCase().includes("pt-br")) ||
+    vozes.find((v) => v.lang && v.lang.toLowerCase().includes("pt"));
+
+  if (vozPt) {
+    utterance.voice = vozPt;
+  }
+
+  utterance.lang = "pt-BR";
+  utterance.rate = 0.95;
+  utterance.pitch = 1.0;
+
+  window.speechSynthesis.speak(utterance);
+}
+
 function chooseProfile(name){profile=name;$("profileTitle").textContent="Olá, "+name+"!";$("profileSubtitle").textContent=name==="Ana"?"Vamos aprender com calma, uma questão de cada vez.":"Vamos avançar na sua preparação."; $("profileAvatar").textContent=name[0];renderStats();renderSubjects();showScreen("dashboardScreen");}
 document.querySelectorAll("[data-profile]").forEach(b=>b.addEventListener("click",()=>chooseProfile(b.dataset.profile)));
 function renderStats(){const a=profileData().answers;const c=a.filter(x=>x.correct).length;$("totalCount").textContent=a.length;$("correctCount").textContent=c;$("accuracyCount").textContent=(a.length?Math.round(c/a.length*100):0)+"%";}
