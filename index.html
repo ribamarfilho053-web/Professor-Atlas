@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#172554">
+  <meta name="description" content="Professor IA: estudos personalizados com questões, correção e voz.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <title>Professor IA</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">★</div>
+    <div><strong>Professor IA</strong><small>COMANDANTE ATLAS • CENTRAL DE TREINAMENTO</small></div>
+    <button id="installBtn" class="icon-btn hidden" aria-label="Instalar aplicativo">＋</button>
+  </header>
+
+  <main>
+    <section id="homeScreen" class="screen active">
+      <div class="welcome">
+        <div class="hero-mascot"><div class="mascot-shield">★</div><div><p class="eyebrow">COMANDO ATLAS • MISSÃO DE APRENDIZAGEM</p><h1>Disciplina no estudo. Evolução na prática.</h1><p>Escolha seu perfil, cadete. Aqui, cada erro vira treinamento.</p></div></div>
+        <h2 class="section-kicker">QUEM VAI ASSUMIR A MISSÃO?</h2>
+      </div>
+      <div class="profile-grid">
+        <button class="profile-card" data-profile="Você">
+          <span class="avatar adult">V</span><strong>Você</strong><small>Preparação para concursos públicos</small>
+        </button>
+        <button class="profile-card" data-profile="Ana">
+          <span class="avatar child">A</span><strong>Ana</strong><small>Conteúdo escolar e Colégios Militares</small>
+        </button>
+      </div>
+      <div class="panel">
+        <h2>PROTOCOLO DE TREINAMENTO</h2>
+        <div class="feature-list">
+          <div><span>✍️</span><p><b>Resolver questões</b><small>Pratique por matéria e veja a correção.</small></p></div>
+          <div><span>🎙️</span><p><b>Estudar por voz</b><small>Ouça as perguntas e responda falando.</small></p></div>
+          <div><span>📈</span><p><b>Acompanhar evolução</b><small>Seu desempenho é acompanhado por disciplina e perfil.</small></p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboardScreen" class="screen">
+      <button class="back-link" id="changeProfile">← Trocar perfil</button>
+      <div class="dashboard-head">
+        <div><p class="eyebrow">ÁREA DE ESTUDOS</p><h1 id="profileTitle">Olá!</h1><p id="profileSubtitle">Vamos aprender hoje?</p></div>
+        <div class="avatar small-avatar" id="profileAvatar">V</div>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong id="totalCount">0</strong><small>Respondidas</small></div>
+        <div class="stat"><strong id="correctCount">0</strong><small>Acertos</small></div>
+        <div class="stat"><strong id="accuracyCount">0%</strong><small>Aproveitamento</small></div>
+      </div>
+      <h2>Escolha uma matéria</h2>
+      <div id="subjectGrid" class="subject-grid"></div>
+      <div class="panel tutor-panel">
+        <div class="tutor-icon">🤖</div>
+        <div><h2>Fale com o Comandante Atlas</h2><p>Apresente sua dúvida. Ele vai explicar sem entregar o aprendizado de bandeja.</p></div>
+        <button id="openTutor" class="primary-btn">Conversar</button>
+      </div>
+      <button id="showHistory" class="secondary-btn full">Ver meu histórico</button>
+    </section>
+
+    <section id="quizScreen" class="screen">
+      <button class="back-link" id="quitQuiz">← Voltar às matérias</button>
+      <div class="quiz-meta"><span id="quizSubject">Matéria</span><span id="questionPosition">Questão 1</span></div>
+      <div class="progress"><div id="progressBar"></div></div>
+      <div class="panel question-panel">
+        <p class="eyebrow">LEIA COM ATENÇÃO</p>
+        <h2 id="questionText">Pergunta</h2>
+        <button id="speakQuestion" class="voice-btn">🔊 Ouvir questão</button>
+        <div id="answerOptions" class="options"></div>
+        <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+        <button id="nextQuestion" class="primary-btn full hidden">Próxima questão</button>
+      </div>
+      <p class="voice-hint">Você também pode tocar no microfone e falar a letra ou o texto da resposta.</p>
+      <button id="voiceAnswer" class="secondary-btn full">🎙️ Responder ao comandante</button>
+      <p id="voiceStatus" class="voice-status" aria-live="polite"></p>
+    </section>
+
+    <section id="tutorScreen" class="screen">
+      <button class="back-link" id="backFromTutor">← Voltar</button>
+      <p class="eyebrow">TUTOR DE ESTUDOS</p>
+      <h1>Vamos conversar?</h1>
+      <p class="muted">Fale ou escreva sua dúvida. O Comandante Atlas é direto, rigoroso e bem-humorado. Com Ana, a linguagem será adaptada para ensinar sem constranger.</p>
+      <div id="chatMessages" class="chat-messages">
+        <div class="bubble bot">Atenção, cadete! Sou o Comandante Atlas. Qual conteúdo está exigindo reforço hoje?</div>
+      </div>
+      <div class="chat-compose">
+        <textarea id="chatInput" rows="2" placeholder="Digite sua dúvida..."></textarea>
+        <button id="sendChat" class="primary-btn">Enviar</button>
+      </div>
+      <button id="speakLast" class="secondary-btn full">🔊 Ouvir última explicação</button>
+    </section>
+
+    <section id="historyScreen" class="screen">
+      <button class="back-link" id="backFromHistory">← Voltar</button>
+      <p class="eyebrow">ACOMPANHAMENTO</p><h1>Meu histórico</h1>
+      <div id="historyContent" class="panel"></div>
+      <button id="clearHistory" class="text-btn">Apagar histórico deste perfil</button>
+    </section>
+  </main>
+  <nav class="bottom-nav">
+    <button id="navHome" class="nav-item active">⌂<small>Início</small></button>
+    <button id="navStudy" class="nav-item">▤<small>Estudar</small></button>
+    <button id="navTutor" class="nav-item">◉<small>Professor</small></button>
+  </nav>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

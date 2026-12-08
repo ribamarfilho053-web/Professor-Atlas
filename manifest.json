@@ -1,0 +1,10 @@
+{
+  "name": "Professor IA",
+  "short_name": "Professor IA",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#172554",
+  "description": "Estudos personalizados com questões e voz.",
+  "icons": []
+}

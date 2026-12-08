@@ -1,0 +1,66 @@
+{
+  "Você": [
+    {
+      "name": "Direito Penal",
+      "icon": "⚖️",
+      "status": "biblioteca"
+    },
+    {
+      "name": "Direito Administrativo",
+      "icon": "🏛️",
+      "status": "biblioteca"
+    },
+    {
+      "name": "Direito Constitucional",
+      "icon": "📜",
+      "status": "biblioteca"
+    },
+    {
+      "name": "Português",
+      "icon": "📚",
+      "status": "questoes"
+    },
+    {
+      "name": "Matemática",
+      "icon": "➗",
+      "status": "questoes"
+    },
+    {
+      "name": "Informática",
+      "icon": "💻",
+      "status": "biblioteca"
+    },
+    {
+      "name": "Raciocínio Lógico-Matemático (RLM)",
+      "icon": "🧠",
+      "status": "questoes"
+    },
+    {
+      "name": "Medicina Legal",
+      "icon": "🩺",
+      "status": "biblioteca"
+    }
+  ],
+  "Ana": [
+    {
+      "name": "Português",
+      "icon": "📚",
+      "status": "escolar"
+    },
+    {
+      "name": "Matemática",
+      "icon": "➗",
+      "status": "escolar"
+    },
+    {
+      "name": "Interpretação de textos",
+      "icon": "📖",
+      "status": "escolar"
+    },
+    {
+      "name": "Preparação para Colégios Militares",
+      "icon": "🎖️",
+      "status": "escolar"
+    }
+  ]
+}
